@@ -1,0 +1,406 @@
+Linux Command Line Notes
+
+==================================================
+1. Installing Linux (WSL)
+==================================================
+
+Install Linux using Windows Subsystem for Linux (WSL):
+
+wsl --install
+
+--------------------------------------------------
+2. Basic Terminal Commands
+--------------------------------------------------
+
+• Check the current working directory
+  Command:
+  pwd
+  Description:
+  Displays the full path of your current working directory.
+
+• Check the operating system information
+  Command:
+  uname -a
+  Description:
+  Displays Linux kernel version and system information.
+
+• Check the current username
+  Command:
+  whoami
+  Description:
+  Shows the username of the currently logged-in user.
+
+• Clear the terminal screen
+  Command:
+  clear
+
+• View command history
+  Command:
+  history
+
+--------------------------------------------------
+3. Directory Management
+--------------------------------------------------
+
+• Create a directory
+  mkdir directory_name
+
+• Create nested directories
+  mkdir -p parent/child/subchild
+
+• Move into a directory
+  cd directory_name
+
+• Move one level up
+  cd ..
+
+• Return to the previous directory
+  cd -
+
+• Home directory shortcut
+  cd ~/
+
+--------------------------------------------------
+4. File Management
+--------------------------------------------------
+
+• Create an empty file
+  touch file_name
+
+• Read a file without opening it
+  cat file_name
+
+• Remove a file
+  rm file_name
+
+• Remove multiple files of the same extension
+  rm *.txt
+
+• Copy a file
+  cp source_file destination_file
+
+• Append one file's contents to another
+  cat source_file >> destination_file
+
+• Rename or move a file
+  mv old_file_name new_file_name
+
+--------------------------------------------------
+5. Viewing Files
+--------------------------------------------------
+
+• List files
+  ls
+
+• List files with a specific extension
+  ls *.txt
+
+• View hidden files
+  ls -a
+
+• View detailed file information
+  ls -lstr
+
+--------------------------------------------------
+6. Text Editors
+--------------------------------------------------
+
+Vim Editor
+
+• Open a file
+  vim file_name
+
+• Insert text
+  Press:
+  i
+
+• Save and quit
+  :wq
+
+• Quit without saving
+  :q!
+
+• Delete the current line
+  dd
+
+Nano Editor
+
+• Open a file
+  nano file_name
+
+--------------------------------------------------
+7. Terminal Shortcuts
+--------------------------------------------------
+
+• Copy
+  Ctrl + Shift + C
+
+• Paste
+  Ctrl + Shift + V
+
+• Auto-complete commands or filenames
+  Tab
+
+--------------------------------------------------
+8. Installing Packages
+--------------------------------------------------
+
+• Run commands as administrator
+  sudo
+
+• Install or upgrade Vim
+  sudo apt-get install vim
+
+--------------------------------------------------
+9. Echo Command
+--------------------------------------------------
+
+• Print text to the terminal
+  echo "Hello"
+
+• Append text to an existing file
+  echo "Hello" >> file_name
+
+--------------------------------------------------
+10. Save Command History
+--------------------------------------------------
+
+history >> history.txt
+
+--------------------------------------------------
+11. Running Scripts
+--------------------------------------------------
+
+source file_name
+
+--------------------------------------------------
+12. Links
+--------------------------------------------------
+
+• Hard Link
+  ln original_file hard_link_name
+
+  Creates another filename pointing to the same data.
+
+• Soft (Symbolic) Link
+  ln -s original_file soft_link_name
+
+  Creates a shortcut pointing to the original file.
+
+--------------------------------------------------
+13. Aliases
+--------------------------------------------------
+
+• Create a temporary shortcut
+  alias project="cd /home/user/project"
+
+• Make aliases permanent
+  Add them to:
+  ~/.bashrc
+
+• Reload .bashrc
+  source ~/.bashrc
+
+--------------------------------------------------
+14. Background Processes
+--------------------------------------------------
+
+• Run a program in the background
+  nohup command &
+
+• View running processes
+  ps -aux
+
+• Monitor a log file
+  tail -f file_name
+
+• Kill a process
+  kill -9 process_id
+
+--------------------------------------------------
+15. Download Files
+--------------------------------------------------
+
+wget "URL"
+
+--------------------------------------------------
+16. Disk Usage
+--------------------------------------------------
+
+• Display available disk space
+  df -h
+
+• Display directory size
+  du -sh path
+
+--------------------------------------------------
+17. Compression
+--------------------------------------------------
+
+• Create a ZIP archive
+  zip archive.zip file_name
+
+• Extract a ZIP archive
+  unzip archive.zip
+
+• Create a TAR archive
+  tar -czvf archive.tar.gz directory_name
+
+• Extract a TAR archive
+  tar -zxvf archive.tar.gz
+
+--------------------------------------------------
+18. Memory Management
+--------------------------------------------------
+
+• View memory usage
+  free -m
+  or
+  free -g
+
+• Clear cache memory
+  sudo sh -c "sync; echo 3 > /proc/sys/vm/drop_caches"
+
+--------------------------------------------------
+19. File Statistics
+--------------------------------------------------
+
+• Count lines, words, and characters
+  wc file_name
+
+• Count only lines
+  wc -l file_name
+
+• Count only words
+  wc -w file_name
+
+• Count only characters
+  wc -c file_name
+
+--------------------------------------------------
+20. Sorting
+--------------------------------------------------
+
+• Sort alphabetically
+  sort file_name
+
+• Sort in reverse order
+  sort -r file_name
+
+• Sort numerically
+  sort -n file_name
+
+--------------------------------------------------
+21. Viewing File Contents
+--------------------------------------------------
+
+• View first 10 lines
+  head file_name
+
+• View last 10 lines
+  tail file_name
+
+• View first or last n lines
+  head -n 20 file_name
+  tail -n 20 file_name
+
+--------------------------------------------------
+22. Pattern Searching (grep)
+--------------------------------------------------
+
+• Search for a pattern
+  grep "pattern" file_name
+
+• Case-insensitive search
+  grep -i "pattern" file_name
+
+• Search multiple files
+  grep "pattern" *.txt
+
+• Recursive search
+  grep -r "pattern" directory_path
+
+--------------------------------------------------
+23. Networking Commands
+--------------------------------------------------
+
+• View IP address
+  ifconfig
+
+• View hostname
+  hostname
+
+• Secure remote login
+  ssh
+
+• Secure file transfer
+  scp
+
+--------------------------------------------------
+24. Finding Files
+--------------------------------------------------
+
+• Find by filename
+  find . -name "*.txt"
+
+• Find files larger than 10 MB
+  find . -type f -size +10M
+
+• Find files modified within the last day
+  find . -mtime -1
+
+• Find empty files
+  find . -empty
+
+--------------------------------------------------
+25. AWK Commands
+--------------------------------------------------
+
+• Print every line
+  awk '{print}' file_name
+
+• Print the first column
+  awk '{print $1}' file_name
+
+• Print the first and third columns
+  awk '{print $1, $3}' file_name
+
+• Formatted output
+  awk '{printf "Name: %s | Age: %s | Role: %s\n", $1, $2, $3}' file_name
+
+--------------------------------------------------
+26. File Permissions (chmod)
+--------------------------------------------------
+
+• Change file permissions
+  chmod permissions file_name
+
+Permission Values
+
+Read      (r) = 4
+Write     (w) = 2
+Execute   (x) = 1
+
+Common Permission Combinations
+
+7 = rwx (Read + Write + Execute)
+6 = rw- (Read + Write)
+5 = r-x (Read + Execute)
+4 = r-- (Read Only)
+0 = --- (No Permission)
+
+Example
+
+chmod 755 script.sh
+
+Permission Mapping
+
+1st digit → User (Owner)
+2nd digit → Group
+3rd digit → Others
+
+755 means
+
+User   : rwx (Read + Write + Execute)
+Group  : r-x (Read + Execute)
+Others : r-x (Read + Execute)

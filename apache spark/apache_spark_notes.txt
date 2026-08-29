@@ -1,0 +1,34 @@
+https://spark.apache.org/docs/latest/cluster-overview
+what is Apache spark?
+Distributed computing system to handle big data
+
+Two kind of approches to handle big data:
+Monolithic
+	-Upgrade the system(adding RAM,ROM)
+	-Vertical scaling(only one system)
+	-Low Availability
+Distributed
+	-Add the system(add more machines(nodes))
+	-Horizontal scaling
+	-High Availability
+	
+apache spark is a master-slave architecture
+
+Apache spark terms:
+Resource manager-Allocate the resources
+Two types of resources:
+	-Driver(To distribute work to Workers(Executors and cache)
+	-Workers 
+Driver+Workers=cluster of nodes
+
+Cluster Manager Types
+The system currently supports several cluster managers:
+Standalone – a simple cluster manager included with Spark that makes it easy to set up a cluster.
+Hadoop YARN – the resource manager in Hadoop 3.
+Kubernetes – an open-source system for automating deployment, scaling, and management of containerized applications.
+
+Spark applications run as independent sets of processes on a cluster, 
+coordinated by the SparkContext object in your main program (called the driver program).
+
+A DataFrame is a two-dimensional, tabular data structure that organizes data into rows and columns, 
+functioning exactly like a spreadsheet or a SQL table

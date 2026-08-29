@@ -1,0 +1,80 @@
+Fundamentals Of Data Engineering Masterclass
+
+1. What is Data Engineering?
+
+Data Engineering is the discipline that connects software application development with data science and analytics. Data engineers act as the "plumbers" of a data ecosystem. Their main role is to extract data from various generation sources, transform it, and pass it downstream so that analysts and machine learning engineers can utilize it to create business value.
+
+Key Data Roles:
+• Software Engineers: Develop applications and generate data.
+• Database Administrators (DBA): Build and maintain database tables and columns.
+• Data Engineers: Build ETL pipelines, integrate data, and work with big data processing frameworks.
+• Data Analysts: Analyze past data to find historical patterns and answer business questions.
+• Data Scientists / ML Engineers: Build models to predict future trends and deploy automated recommendation systems.
+
+2. The Data Engineering Lifecycle
+
+Data engineering follows a step by step approach to handle data.
+
+• Generation: Data is produced from multiple sources like transactional databases (RDBMS), APIs, web applications, logs, and IoT sensors.
+• Ingestion: Building programmatic connections to collect generated data and ingest it into a centralized system (for example, using Apache Kafka for real time streaming).
+• Storage: Storing the ingested data in systems like Data Lakes (for example, AWS S3) or Data Warehouses.
+• Transformation: The core of data engineering. It involves applying business logic to convert raw data into a structured format (for example, handling null values, standardizing date formats, or merging datasets).
+• Serving: Delivering the transformed, structured data to end users for reporting, dashboards, or machine learning models.
+
+3. Data Processing Systems: OLTP vs OLAP
+
+• OLTP (Online Transactional Processing): Relational databases designed for handling fast, day to day business transactions (for example, an ecommerce checkout). Data is stored in a row based format, making row level CRUD (Create, Read, Update, Delete) operations extremely fast. However, scanning massive historical tables for analytics is inefficient.
+• OLAP (Online Analytical Processing): Data Warehouses optimized specifically for analysis. Data is stored in a column based format. If you want to sum up all payments over five years, the system directly scans the payment column instead of reading every entire row, making complex queries much faster.
+
+4. Data Storage Architecture
+
+• Data Warehouse: Systems like Snowflake, Redshift, or BigQuery that store heavily processed and structured data. They require predefined schemas and are primarily used by business analysts for batch processing and business intelligence reporting.
+• Data Lake: A centralized repository like AWS S3 or Google Cloud Storage that stores vast amounts of raw, unstructured data such as JSON, CSV, or Parquet files. They use a schema on read approach, giving data scientists maximum flexibility.
+• Data Mart: A specialized subset of a data warehouse built specifically to serve the reporting needs of a single department (for example, Shipping or Human Resources).
+
+5. Pipelines and Dimensional Modeling
+
+• ETL vs ELT:
+  • ETL (Extract, Transform, Load): Extract data, transform it using code, and load it into the warehouse.
+  • ELT (Extract, Load, Transform): Extract data, load it directly into a data warehouse or staging area, and transform it using SQL queries.
+
+• Dimensional Modeling:
+  • Fact Tables: Store quantitative, measurable business metrics (for example, sales amount and quantity sold).
+  • Dimension Tables: Store descriptive attributes (for example, product name, category, customer city).
+  • Schemas:
+    • Star Schema: Places a fact table in the center surrounded by dimension tables.
+    • Snowflake Schema: Normalizes the Star Schema further by attaching sub dimensions to the main dimension tables.
+
+• Slowly Changing Dimensions (SCD):
+  • SCD Type 1: Overwrites old data. No history is maintained.
+  • SCD Type 2: Maintains complete history by adding a new row and an active flag.
+  • SCD Type 3: Maintains partial history by storing previous and current values in separate columns.
+
+6. Foundational Undercurrents
+
+• Security and Masking: Ensure only authorized users have access and mask sensitive data (for example, replacing credit card numbers with XXXX XX) to meet compliance requirements.
+• Data Governance: Maintain clear definitions of data, explain table structures, and define ownership responsibilities.
+• DataOps and Orchestration: Monitor incidents, automate deployments, and schedule dependent data pipelines using tools like Apache Airflow.
+
+7. Real World Architecture (Dream11 Example)
+
+• Sources: Data is extracted from applications, MySQL, and Cassandra.
+• Ingestion: Apache Kafka captures real time event streaming.
+• Storage: Data lands as raw files in Amazon S3 (Data Lake).
+• Transformation: Apache Spark executes batch ETL workloads.
+• Serving:
+  • Structured data is loaded into Amazon Redshift (Data Warehouse).
+  • Amazon Athena is used for querying.
+  • Looker is used for visualization.
+  • Apache Flink handles real time stream processing.
+
+8. Essential Skills and Technologies to Learn
+
+• Programming: Python is the most recommended language due to its rich ecosystem (such as Pandas) for ETL scripts, automation, and data manipulation. Java and Scala are also widely used.
+• Database Language: SQL is mandatory. It is the backbone for querying databases and transforming data.
+• Operating Systems: Linux command line skills are essential since most cloud servers and distributed computing clusters run on Linux.
+• Big Data and Streaming:
+  • Apache Spark for batch processing of massive datasets.
+  • Apache Kafka for real time streaming ingestion.
+• Orchestration: Apache Airflow is the industry standard for scheduling and managing data pipeline dependencies.
+• Cloud Computing: Learn managed cloud services from AWS, Microsoft Azure, or Google Cloud Platform (GCP). AWS is popular among startups, while Azure has strong enterprise adoption.

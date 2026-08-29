@@ -1,0 +1,1044 @@
+Database Design & Data Modeling
+
+1. What is Data Modeling?
+
+Data modeling is the process of organizing data into a structured and logical form so that it can be stored, maintained, and queried efficiently.
+
+Instead of keeping all data in one large, unstructured table, data is divided into appropriate tables with relationships between them.
+
+Why Data Modeling is Needed
+
+1. Data Redundancy
+- Avoids unnecessary repetition of the same data.
+- Reduces storage requirements.
+- Makes updates easier.
+
+2. Query Performance
+- Avoids unnecessarily large tables with hundreds of columns.
+- Organizes data into smaller, meaningful tables.
+- Makes querying more efficient.
+
+3. Maintenance
+- Makes changes easier to manage.
+- Reduces the possibility of inconsistent data.
+- Provides clear rules for storing and updating data.
+
+4. Scalability
+- Provides a structured approach for handling increasing amounts of data.
+
+2. Layers of Data Modeling
+
+Data modeling is commonly divided into three layers:
+
+2.1 Conceptual Layer
+
+The conceptual layer focuses on business requirements.
+
+It answers:
+- What does the business need?
+- What information needs to be stored?
+- What KPIs or reports are required?
+- What are the important business entities?
+
+This layer involves communication with:
+- Business stakeholders
+- Subject matter experts
+- Team leads
+- Other people who understand the business requirements
+
+The conceptual layer is mainly about understanding and documenting requirements rather than creating actual database tables.
+
+2.2 Logical Layer
+
+The logical layer converts business requirements into a logical data model.
+
+It identifies:
+- Entities
+- Attributes
+- Tables
+- Relationships
+- Keys
+- Cardinality
+
+An ER diagram (Entity Relationship Diagram) is commonly created at this stage.
+
+Example:
+
+Customer
+---------
+Customer_ID
+Customer_Name
+Email
+
+Order
+---------
+Order_ID
+Order_Date
+Amount
+Customer_ID
+
+Relationship:
+
+Customer  --------<  Order
+
+The logical layer defines how the entities and tables are connected.
+
+2.3 Physical Layer
+
+The physical layer is the implementation layer.
+
+The logical model is converted into an actual database using SQL.
+
+It includes:
+- CREATE TABLE
+- Data types
+- Primary keys
+- Foreign keys
+- Constraints
+- Indexes
+- Other database implementation details
+
+Example:
+
+CREATE TABLE Customers (
+    Customer_ID INT PRIMARY KEY,
+    Customer_Name VARCHAR(100),
+    Email VARCHAR(100)
+);
+
+Data Modeling Flow
+
+Business Requirements
+        ↓
+Conceptual Model
+        ↓
+Logical Model / ER Diagram
+        ↓
+Physical Model
+        ↓
+Actual Database
+
+3. Types of Data Modeling
+
+There are two major types:
+
+1. OLTP Data Modeling
+2. OLAP Data Modeling
+
+4. OLTP Data Modeling
+
+OLTP = Online Transaction Processing
+
+OLTP databases are used for operational and transactional systems.
+
+Examples:
+- E-commerce applications
+- Banking applications
+- Booking systems
+- Order management systems
+- Customer applications
+
+Characteristics of OLTP
+- Frequent transactions
+- Frequent INSERT operations
+- Frequent UPDATE operations
+- Frequent DELETE operations
+- Fast transactions
+- Fast writes
+- Data is generally normalized
+- Handles individual or small numbers of records at a time
+
+Example:
+
+Customer places an order
+        ↓
+Order inserted into database
+
+Other transactions include:
+- Updating customer information
+- Changing an address
+- Cancelling an order
+- Adding an item to a wishlist
+
+OLTP focuses heavily on the speed and reliability of transactional operations.
+
+5. OLAP Data Modeling
+
+OLAP = Online Analytical Processing
+
+OLAP systems are designed for:
+- Reporting
+- Analytics
+- Business intelligence
+- Dashboards
+- Aggregations
+- Finding trends and insights
+
+An OLAP system generally works with large amounts of historical data.
+
+Characteristics of OLAP
+- Large data volumes
+- Complex queries
+- Aggregations
+- Reporting
+- Analytical workloads
+- Read-heavy operations
+- Optimized for query performance
+
+Example:
+
+OLTP Database
+      ↓
+Data Warehouse
+      ↓
+OLAP Data Model
+      ↓
+Reports / Dashboards / Analytics
+
+OLAP commonly uses dimensional modeling with fact tables and dimension tables.
+
+6. OLTP vs OLAP
+
+Feature | OLTP | OLAP
+Full Form | Online Transaction Processing | Online Analytical Processing
+Purpose | Transactions | Analytics
+Users | Applications / operational users | Analysts / managers / BI users
+Operations | INSERT, UPDATE, DELETE | Mostly SELECT
+Data | Current operational data | Historical/analytical data
+Query Type | Simple and fast | Complex and analytical
+Data Volume per Query | Usually small | Large
+Modeling | Usually normalized | Usually denormalized
+Main Goal | Fast transactions | Fast analytical queries
+
+7. Requirement Gathering
+
+Requirement gathering is the first major step in designing an OLTP database.
+
+The goal is to understand what the business actually needs before designing tables.
+
+Important Questions
+
+Ask stakeholders:
+- What is the business goal?
+- What reports are required?
+- What KPIs are required?
+- What information needs to be stored?
+- What entities are involved?
+- How are those entities related?
+
+Three Important Things to Identify
+
+During requirement gathering, identify:
+1. Subjects
+2. Characteristics
+3. Relationships
+
+Example
+
+Requirement:
+Customers can place multiple orders.
+
+Identify:
+Subject       → Customer
+Characteristic → Email
+Subject/Object → Order
+Relationship   → Customer places Orders
+
+A subject generally becomes a table, while characteristics can become columns or separate tables depending on their complexity.
+
+8. Waterfall vs Agile Requirement Gathering
+
+Two approaches discussed in the source are:
+
+Waterfall
+
+Requirements are gathered first and the model is developed sequentially.
+
+Requirements
+     ↓
+ER Diagram
+     ↓
+Database Model
+     ↓
+Final Product
+
+The problem is that business requirements may change after the model has already been developed.
+
+Agile
+
+Requirements and development happen iteratively.
+
+Requirements
+     ↓
+Design
+     ↓
+Feedback
+     ↓
+Improvement
+     ↓
+More Requirements
+
+Agile allows requirements to be refined continuously.
+
+9. Entity Relationship Diagram (ER Diagram)
+
+An ER diagram represents:
+- Entities
+- Attributes
+- Relationships
+
+Example:
+
+CUSTOMER
+----------------
+Customer_ID
+Customer_Name
+Email
+
+        1
+        |
+        |
+        N
+
+ORDER
+----------------
+Order_ID
+Order_Date
+Customer_ID
+Amount
+
+Here:
+- Customer is an entity.
+- Order is an entity.
+- Customer_ID identifies the customer.
+- Customer_ID in Order connects Order to Customer.
+
+10. Keys in Database Design
+
+Keys are used to identify records and establish relationships between tables.
+
+10.1 Primary Key
+
+A Primary Key (PK) uniquely identifies each record in a table.
+
+Example:
+
+Customer_ID
+-----------
+101
+102
+103
+
+Rules:
+- Must uniquely identify each row.
+- Cannot contain duplicate values.
+- Cannot contain NULL values.
+
+10.2 Candidate Key
+
+A candidate key is a minimal set of columns that can uniquely identify a record.
+
+A table may have multiple candidate keys.
+
+Example:
+
+Student_ID
+Email
+
+If both can uniquely identify a student, both are candidate keys.
+
+One candidate key can be selected as the primary key.
+
+10.3 Composite Primary Key
+
+A composite primary key consists of two or more columns used together to uniquely identify a record.
+
+Example:
+
+Student_ID + Student_Name
+
+If neither column alone is unique but their combination is unique, they can form a composite primary key.
+
+Student_ID | Name
+-----------|-----
+101        | A
+101        | B
+102        | A
+
+The combination uniquely identifies each row.
+
+10.4 Unique Key
+
+A unique key ensures that values in a column are unique.
+
+The source distinguishes it from a primary key by noting that a unique key can allow a NULL value, depending on the database implementation.
+
+10.5 Foreign Key
+
+A Foreign Key (FK) connects two tables.
+
+Example:
+
+CUSTOMER
+----------------
+Customer_ID  PK
+Customer_Name
+
+ORDER
+----------------
+Order_ID     PK
+Customer_ID  FK
+Order_Date
+
+Here:
+
+Customer.Customer_ID
+          ↑
+          |
+Order.Customer_ID
+
+The foreign key in the child table references the primary key of the parent table.
+
+Important Rules
+- Foreign key exists in the child table.
+- It references a key in the parent table.
+- It is used to establish relationships.
+- Foreign key values do not necessarily have to be unique.
+
+11. Relationships and Cardinality
+
+Cardinality describes how many records of one entity can be associated with another entity.
+
+The main concepts are:
+- Zero
+- One
+- Many
+
+11.1 One-to-One (1:1)
+
+One record in Table A is related to one record in Table B.
+
+Person  ─────  Passport
+  1              1
+
+11.2 One-to-Many (1:N)
+
+One record in Table A can be related to many records in Table B.
+
+Customer  ─────<  Orders
+   1                N
+
+One customer can place multiple orders.
+
+11.3 Many-to-Many (M:N)
+
+Many records in Table A can relate to many records in Table B.
+
+Students  >────<  Courses
+
+A student can take multiple courses, and a course can have multiple students.
+
+Usually, a bridge/junction table is used:
+
+Student
+Course
+Student_Course
+
+12. Normalization
+
+Normalization is the process of organizing tables to reduce data redundancy and improve data consistency.
+
+Common normal forms covered are:
+1. 1NF
+2. 2NF
+3. 3NF
+4. BCNF
+
+Normalization is iterative:
+
+1NF
+ ↓
+2NF
+ ↓
+3NF
+ ↓
+BCNF
+
+A table in 3NF must already satisfy the lower normal forms.
+
+13. First Normal Form (1NF)
+
+A table is in 1NF when:
+1. Each row can be uniquely identified.
+2. Each column contains a single/atomic value rather than multiple values.
+
+Not in 1NF:
+
+Customer_ID | Phone_Numbers
+------------|--------------
+101         | 9876, 8765
+
+One column contains multiple phone numbers.
+
+In 1NF:
+
+Customer_ID | Phone
+------------|------
+101         | 9876
+101         | 8765
+
+14. Second Normal Form (2NF)
+
+A table must:
+1. Already be in 1NF.
+2. Have no partial dependency.
+
+Partial dependency occurs when a non-key attribute depends on only part of a composite primary key.
+
+Example:
+
+Order_ID
+Product_ID
+Product_Name
+Quantity
+Customer_Name
+
+Primary Key:
+(Order_ID, Product_ID)
+
+If:
+
+Product_Name → Product_ID
+Customer_Name → Order_ID
+
+then these attributes do not depend on the complete composite key.
+
+This is a partial dependency.
+
+Solution:
+
+ORDERS
+----------------
+Order_ID
+Customer_Name
+
+ORDER_DETAILS
+----------------
+Order_ID
+Product_ID
+Quantity
+Product_Name
+
+The goal is to make non-key attributes fully dependent on the complete primary key.
+
+15. Third Normal Form (3NF)
+
+A table must:
+1. Already be in 2NF.
+2. Have no transitive dependency.
+
+Transitive Dependency
+
+A non-key column should not depend on another non-key column.
+
+Example:
+
+Order_ID
+Product_ID
+Product_Name
+Category_ID
+Category_Name
+Quantity
+
+Suppose:
+
+Order_ID + Product_ID → Category_ID
+
+Category_ID → Category_Name
+
+Therefore:
+
+Order_ID + Product_ID
+        ↓
+    Category_ID
+        ↓
+   Category_Name
+
+Category_Name does not directly depend on the primary key.
+
+This is a transitive dependency.
+
+Solution:
+
+Create a separate category table:
+
+CATEGORY
+----------------
+Category_ID
+Category_Name
+
+and reference it from the relevant table.
+
+16. BCNF
+
+BCNF = Boyce-Codd Normal Form
+
+BCNF is a stricter version of 3NF.
+
+The source describes it as an additional normalization level that deals with functional dependencies and is not necessarily applied in every industry scenario.
+
+Functional Dependency
+
+A functional dependency exists when one attribute determines another attribute.
+
+Example:
+
+Instructor → Course
+
+If an instructor determines exactly one course, Instructor is the determinant.
+
+For BCNF, determinants of functional dependencies need to satisfy the required key condition.
+
+17. OLTP Data Model
+
+A typical OLTP model contains normalized tables.
+
+Example:
+
+CUSTOMER
+----------------
+Customer_ID PK
+Customer_Name
+Email
+
+        |
+        | 1:N
+        ↓
+
+ORDER
+----------------
+Order_ID PK
+Customer_ID FK
+Order_Date
+
+        |
+        | 1:N
+        ↓
+
+ORDER_ITEM
+----------------
+Order_ID FK
+Product_ID FK
+Quantity
+Price
+
+        |
+        | N:1
+        ↓
+
+PRODUCT
+----------------
+Product_ID PK
+Product_Name
+Category_ID FK
+
+The goal is to:
+- Reduce redundancy
+- Maintain consistency
+- Support frequent transactions
+- Make INSERT/UPDATE/DELETE operations efficient
+
+18. OLAP / Dimensional Data Modeling
+
+OLAP commonly uses dimensional modeling.
+
+Unlike normalized OLTP modeling, dimensional models are generally denormalized to improve analytical query performance.
+
+The two main table types are:
+1. Fact Table
+2. Dimension Table
+
+19. Dimension Tables
+
+Dimension tables provide context for analytical data.
+
+Examples:
+
+Dim_Customer
+Dim_Product
+Dim_Date
+Dim_Store
+Dim_Supplier
+
+A dimension answers questions such as:
+- Who?
+- What?
+- Where?
+- When?
+- Which category?
+
+For example:
+
+DIM_CUSTOMER
+----------------
+Customer_Key
+Customer_ID
+Customer_Name
+City
+State
+Country
+
+20. Fact Tables
+
+Fact tables contain business events and measurable values.
+
+Example:
+
+FACT_SALES
+----------------
+Date_Key
+Customer_Key
+Product_Key
+Store_Key
+Quantity
+Sales_Amount
+Discount
+
+Typical fact-table values include:
+- Quantity
+- Sales amount
+- Revenue
+- Cost
+- Discount
+
+Fact tables are generally associated with a specific business process or analytical goal.
+
+21. Fact vs Dimension
+
+Fact Table | Dimension Table
+Stores business events | Stores descriptive context
+Contains measures | Contains attributes
+Usually very large | Usually smaller
+Used for aggregation | Used for filtering/grouping
+Example: Sales | Example: Customer
+Example: Quantity | Example: Customer Name
+
+22. Star Schema
+
+A Star Schema consists of:
+- One central fact table
+- Multiple dimension tables surrounding it
+
+Example:
+
+                 DIM_DATE
+                    |
+                    |
+DIM_CUSTOMER --- FACT_SALES --- DIM_PRODUCT
+                    |
+                    |
+                DIM_STORE
+
+The fact table is in the center and dimensions surround it, creating a star-like structure.
+
+Advantages:
+- Simple
+- Easy to understand
+- Easy to maintain
+- Fewer joins
+- Good analytical query performance
+
+23. Snowflake Schema
+
+A snowflake schema is a more normalized version of dimensional modeling.
+
+Instead of directly connecting everything to the fact table, some dimensions are further split into related dimension tables.
+
+Example:
+
+             DIM_CATEGORY
+                  |
+                  |
+DIM_PRODUCT --- FACT_SALES --- DIM_CUSTOMER
+
+Here:
+
+FACT → PRODUCT → CATEGORY
+
+rather than:
+
+FACT → PRODUCT
+FACT → CATEGORY
+
+Star vs Snowflake
+
+Star Schema | Snowflake Schema
+More denormalized | More normalized
+Simpler | More complex
+Fewer joins | More joins
+Easier to maintain | More complex to maintain
+Generally preferred for performance | Can introduce additional join overhead
+
+24. One Big Table (OBT)
+
+OBT = One Big Table
+
+OBT combines required data from multiple tables into one large table.
+
+Example:
+
+Customer
+   +
+Order
+   +
+Product
+   +
+Store
+   ↓
+ONE BIG TABLE
+
+The source discusses OBT as a commonly used approach in the silver layer, followed by dimensional modeling in the gold layer.
+
+General Flow:
+
+Source Data
+    ↓
+Bronze
+    ↓
+Silver / OBT
+    ↓
+Gold
+    ↓
+Dimensional Model
+
+25. Dimensional Modeling and Denormalization
+
+In OLAP:
+
+Performance > Minimizing Redundancy
+
+Denormalization is acceptable because analytical queries may need to process millions or billions of records.
+
+A highly normalized model can require many joins.
+
+Therefore, dimensional models intentionally keep some redundant information to improve query performance.
+
+26. Slowly Changing Dimensions (SCD)
+
+Dimension values can change over time.
+
+Example:
+
+Customer State
+
+Old:
+Tamil Nadu
+
+New:
+Karnataka
+
+The question is:
+
+Should the old value be replaced or should the history be maintained?
+
+This is handled using Slowly Changing Dimensions (SCD).
+
+27. SCD Type 0
+
+No changes are made.
+
+The original value is retained permanently.
+
+Example:
+
+Date of Birth
+
+If the value should never change:
+
+DOB = 10-05-2000
+
+the original value is retained.
+
+28. SCD Type 1
+
+Overwrite the existing value.
+
+No historical value is retained.
+
+Example:
+
+Before:
+
+Supplier_ID | State
+------------|--------
+101         | California
+
+After:
+
+Supplier_ID | State
+------------|--------
+101         | Illinois
+
+The old value is replaced.
+
+Type 1 is simple and widely used when historical tracking is not required.
+
+29. SCD Type 2
+
+Maintain complete history.
+
+Instead of updating the existing row, a new version of the record is created.
+
+Example:
+
+Customer_ID | State       | Start_Date | End_Date
+------------|-------------|------------|----------
+101         | California  | 2024-01-01 | 2025-05-31
+101         | Illinois    | 2025-06-01 | NULL
+
+The previous value remains available.
+
+Type 2 can use:
+- Version number
+- Start date
+- End date
+
+30. SCD Type 3
+
+Type 3 maintains limited history, generally by keeping the current value and a previous value.
+
+Example:
+
+Customer_ID | Current_State | Previous_State
+------------|---------------|---------------
+101         | Illinois      | California
+
+It does not maintain complete historical records like Type 2.
+
+31. SCD Summary
+
+Type | Behavior | History
+Type 0 | Keep original value | No changes
+Type 1 | Overwrite value | No history
+Type 2 | Add new row/version | Full history
+Type 3 | Keep current + previous value | Limited history
+
+32. Overall Database Design Process
+
+A complete database design process can be summarized as:
+
+1. Requirement Gathering
+          ↓
+2. Conceptual Model
+          ↓
+3. Identify Subjects / Entities
+          ↓
+4. Identify Characteristics / Attributes
+          ↓
+5. Identify Relationships
+          ↓
+6. Create ER Diagram
+          ↓
+7. Identify Primary Keys
+          ↓
+8. Identify Foreign Keys
+          ↓
+9. Determine Cardinality
+          ↓
+10. Normalize Tables
+          ↓
+11. Logical Data Model
+          ↓
+12. Physical Data Model
+          ↓
+13. Create Database using SQL
+
+For analytical systems:
+
+OLTP Database
+      ↓
+Data Transformation
+      ↓
+OBT / Silver
+      ↓
+Dimensional Modeling
+      ↓
+Fact Tables + Dimension Tables
+      ↓
+Star / Snowflake Schema
+      ↓
+OLAP / Reporting / Analytics
+
+33. Quick Interview Revision
+
+Data Modeling
+Organizing data into a structured model to reduce redundancy, improve performance, and simplify maintenance.
+
+Conceptual Layer
+Business requirements and high-level understanding.
+
+Logical Layer
+Entities, attributes, relationships and ER diagrams.
+
+Physical Layer
+Actual database implementation using SQL.
+
+OLTP
+Used for fast, frequent transactions.
+
+OLAP
+Used for analytics, reporting and large-scale queries.
+
+Primary Key
+Uniquely identifies a record.
+
+Foreign Key
+Connects a child table to a parent table.
+
+Candidate Key
+Minimal column/set of columns capable of uniquely identifying a record.
+
+Composite Key
+A key made from multiple columns.
+
+1NF
+Atomic/single values and unique rows.
+
+2NF
+1NF + no partial dependency.
+
+3NF
+2NF + no transitive dependency.
+
+BCNF
+Stricter form of 3NF based on functional dependencies.
+
+Cardinality
+Defines how entities relate in terms of zero, one, or many.
+
+Fact Table
+Stores measurable business events.
+
+Dimension Table
+Stores descriptive context.
+
+Star Schema
+Central fact table surrounded by dimensions.
+
+Snowflake Schema
+Dimensions are further normalized into related tables.
+
+OBT
+One Big Table containing combined data.
+
+SCD Type 0
+Never change.
+
+SCD Type 1
+Overwrite old value.
+
+SCD Type 2
+Maintain full history.
+
+SCD Type 3
+Maintain limited/previous history.

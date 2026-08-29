@@ -1,0 +1,99 @@
+AWS Tutorial For Beginners
+
+1. Cloud Computing Fundamentals
+
+• What is Cloud Computing? Before cloud, companies had to buy and manage their own physical machines (servers) to compute data. Cloud computing acts as a bridge via the internet, allowing users to rent and use massive computing machines owned by a cloud provider like AWS.
+
+• Why use the Cloud?
+  • Cost and Scalability: Startups avoid high upfront hardware investments and can scale resources up or down dynamically based on demand (for example, high traffic during festivals).
+  • Reliability: The cloud prevents downtime and handles data redundancy automatically, allowing businesses to focus on growth rather than server maintenance.
+
+• Cloud Providers and Service Types: AWS (Amazon Web Services) holds the largest market share, alongside Azure and GCP. AWS provides over 200 services and is heavily utilized by data engineers.
+
+2. Cloud Service Models
+
+Cloud services are categorized into three major layers.
+
+• IaaS (Infrastructure as a Service): The cloud provider gives you the raw infrastructure (a machine or server). You are responsible for installing the operating system, managing upgrades, and handling the applications (for example, AWS EC2).
+
+• PaaS (Platform as a Service): The cloud provider manages the underlying server and infrastructure. You only manage the platform or application built on top of it, such as an SQL database.
+
+• SaaS (Software as a Service): A fully managed final product accessed via the internet. You do not manage the backend or infrastructure at all (for example, Amazon.com or Microsoft Fabric).
+
+3. Global Infrastructure: Regions and Availability Zones
+
+When deploying resources in AWS, you must choose where they physically reside.
+
+• Regions: Specific geographical locations globally (for example, Mumbai, US East, Canada Central). You should ideally deploy resources closer to your users to reduce latency. Each region is completely isolated.
+
+• Availability Zones (AZs): Inside every region, there are multiple isolated data centers called Availability Zones. AWS automatically replicates resources across multiple Availability Zones to ensure that if one data center goes down due to a power outage or disaster, your data is immediately available from another Availability Zone.
+
+4. AWS IAM (Identity and Access Management)
+
+IAM is a non negotiable skill for data engineers, used to securely manage access to AWS resources.
+
+• Users: Individual accounts created for team members to log in to the AWS console.
+
+• Policies (Permissions): Rules defining what a user or service is allowed to do (for example, AdministratorAccess for full control or S3FullAccess to restrict access to storage).
+
+• User Groups: Instead of assigning policies to individuals, you assign users to groups (for example, Analytics Team). Any user added to the group automatically inherits the group's permissions, making administration highly efficient.
+
+• Roles: While Users define how humans access AWS, Roles define how AWS services securely communicate with each other. For example, if AWS Glue needs to read data from an S3 bucket, you must assign a Role to Glue explicitly granting it access to S3.
+
+5. Compute Services: Virtualization and EC2
+
+• Virtualization: The process of using a massive, powerful physical server and dividing it into smaller, isolated Virtual Machines (VMs). Each VM has its own dedicated operating system and allocated resources such as RAM and storage.
+
+• Hypervisor: The software (such as VirtualBox or Hyper V) that performs virtualization and allocates CPU and RAM to each virtual machine.
+
+• AWS EC2 (Elastic Compute Cloud): AWS's flagship Infrastructure as a Service offering where you can launch virtual servers. You can choose the operating system (Ubuntu, Amazon Linux, Windows), attach a Key Pair for secure connection, and allocate specific RAM and storage. Linux EC2 instances are managed through the command line terminal.
+
+6. Storage Services: EBS vs S3 (Data Lakes)
+
+• Block Storage and EBS (Elastic Block Store): Operates by breaking files into small chunks called blocks managed by an operating system. EBS is the hard drive attached directly to your EC2 virtual machine. You cannot access EBS data without going through the VM's operating system.
+
+• Blob Storage and S3 (Simple Storage Service): Stores data as objects without requiring an underlying virtual machine or operating system. Data is requested and retrieved using APIs.
+
+• S3 as a Data Lake: S3 is the foundational Data Lake solution in AWS. It acts as enhanced blob storage where you can organize vast amounts of raw structured and unstructured data such as CSV, JSON, Parquet, and videos using hierarchical folders for big data analytics.
+
+• S3 Features:
+  • Versioning: When enabled, uploading a file with the same name creates a new version rather than overwriting it, protecting against accidental deletions.
+  • Storage Classes:
+    • Standard: For frequent and fast access.
+    • Infrequent Access (IA): For data accessed roughly once a month.
+    • Glacier: For long term archiving where data is rarely accessed.
+
+7. SDKs and AWS Boto3
+
+• Data engineers automate AWS tasks by writing code instead of using the user interface.
+
+• AWS services communicate primarily through REST APIs.
+
+• In Python, developers use the Boto3 library to create clients that interact with AWS programmatically. Common tasks include creating buckets, moving data, and executing pipelines using Access Keys for authentication.
+
+8. Serverless Compute: AWS Lambda
+
+• What it is: A serverless compute service that runs custom code (Python, Node.js, Java) without provisioning or managing EC2 instances.
+
+• Why use it: Running an EC2 instance continuously for a script that executes occasionally wastes resources and money. Lambda automatically scales, runs on demand, and charges only for the exact execution time.
+
+• Triggers: Lambda functions execute automatically based on predefined events, such as uploading a new CSV file to an S3 bucket.
+
+9. Data Integration: AWS Glue
+
+AWS Glue is a fully managed, serverless, low code and no code ETL (Extract, Transform, Load) solution.
+
+• Glue Data Catalog and Crawler:
+  • Data Catalog: Stores table definitions and schemas.
+  • Crawler: Automatically scans raw data in S3 (for example, CSV folders), detects column schemas and data types, and registers them as tables in the Data Catalog.
+
+• Visual ETL:
+  • Provides a drag and drop interface for building ETL pipelines.
+  • You define a source (S3), apply transformations (such as selecting or removing columns), and write the output to a destination (for example, converting a CSV file into Delta Lake format in another S3 folder).
+  • Glue automatically generates Apache Spark code to execute the ETL job.
+
+10. Serverless SQL Engine: Amazon Athena
+
+• What it is: An interactive, serverless SQL query service used to analyze data directly in S3.
+
+• How it works: You cannot execute SQL queries directly on unstructured S3 files. Athena reads schemas stored in the AWS Glue Data Catalog, allowing you to write standard SQL queries such as SELECT * FROM to analyze S3 data as if it were stored in a relational database.

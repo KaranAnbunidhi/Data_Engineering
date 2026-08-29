@@ -1,0 +1,260 @@
+unix username: kingk
+unix password: karan
+
+To install linux: wsl --install
+To know the present working directory: pwd
+To know Operating system version: uname -a
+To know our username: whoami
+To clear the terminal: clear
+To know the history of commands: history
+To create a directory: mkdir directory_name
+To move to particular directory: cd directory_name/
+insert something in a file: i
+To save and quit a file: :wq
+To quit a file without saving: :q!
+To copy and paste: ctrl+shift+c ctrl+shift+v
+How to install  a package in Linux
+To consider as root user: sudo
+To upgrade the vi editor: apt-get install vim
+Autocomplete: tab key
+To delete a line: press d key two times
+
+Another editor: nano
+To create a empty file: touch file_name
+To remove a file: rm file_name
+To remove a specific set of files: rm *.file_format
+To view a list of files: ls *.file_format
+To read a file without opening: cat file_name
+To copy the content of a file to another file: cp source file_name destination file_name 
+(or) cat source file_name >> destination file_name
+To rename a file: mv source file new_file_name
+To print a statement: echo "statement"
+To append a statement in  existing file: echo "statement" >> existing file_name
+To save history of commands in a file: history >> file_name
+Shortcut for /home/username path: ~/
+To create a recursive directory: mkdir -p directory_name/directory_name/directory_name
+To leave from specific directory: cd ..
+To move to last directory: cd -
+To view hidden files: ls -a
+To run a specific file: source file_name
+To view the list of files in detail: ls -lstr
+To view specific extension files: *.file_format
+To create another file_name for same file(alice name)(Hard link):ln original file_name alice file_name
+Soft link(only points file path): ln -s original file_name alice file_name
+To shorter the full path: allias shortpath_name="cd full path"(note: it is a temporary)
+to make it permanent, we have to store in it hidden .bashrc file
+To run files on background(nohup):nohup file_name
+To confirm the file is running on background: ps -aux &
+To view the running file on background: tail -f file_name
+To kill the file running on background: kill -9 process_id
+To download image from websites: wget "link"
+To view human readable file size: df -h
+To view the disk usage: du -sh path
+To zip files or directory: zip zip_name file_name or directory_name/ 
+To unzip: unzip file_name
+To tar: tar -czvf file_name
+To untar: tar -zxvf file_name
+To view memory of system: free -m or free -g
+To clear cache memory of system: sudo sh -c "sync; echo 3 > /proc/sys/vm/drop_caches"
+To count lines, words, characters in a file: wc file_name
+lines only: wc -l file_name
+words only: wc -w file_name
+characters only: wc -c file_name
+To sort items in a file: sort file_name
+To sort items in a file in reverse order: sort -r file_name
+To sort numbers in a file: sort -n file_name
+To view first 10 lines in a file: head file_name
+To view last 10 lines in a file: tail file_name
+To view first or last n lines in a file: head or tail -n file_name
+Pattern matching in a file: grep pattern file_name
+for case insensitive: grep -i pattern file_name
+Pattern matching search in all files: grep pattern *.file_format
+Pattern matching recursive: grep "pattern" path 
+Network commands
+SSH
+SCP
+To view ip address: ifconfig 
+To view hostname: hostname
+
+To find files: find . -name file_name like *.txt
+also we can find files by file type and size: find . -type f -size +10M
+by time: find . -mtime -1
+find empty files: find . -empty 
+For table formating and calculations:
+awk '{print}' file_name
+awk '{print &1}' file_name: represents first column
+awk '{print &1 &3}' file_name:represents first column and 3 rows
+awk '{printf "Name: %s | Age: %s | Role: %s\n", &1,&2,$3}' file_name
+
+To change mode(read, write, Execute): chmod ___ file_name
+| Permission | Symbol | Value |
+|------------|--------|-------|
+| Read       | `r`    | 4     |
+| Write      | `w`    | 2     |
+| Execute    | `x`    | 1     |
+
+6 = 4 + 2 = rw- → Read and Write
+
+5 = 4 + 1 = r-x → Read and Execute
+
+0 = --- → No permission
+
+chmod 755 means: //chmod 755 script.sh
+
+Permission Mapping
+Each digit represents permission for:
+
+1st digit → User (owner)
+
+2nd digit → Group
+
+3rd digit → Others
+
+=====
+
+7 → User: rwx //read + write + execute
+
+5 → Group: r-x //read + execute
+
+5 → Others: r-x //read + execute
+
+Scheduling a Python Script Using Cron
+------------------------------------
+
+1. Open the cron editor:
+
+   crontab -e
+
+   This opens the cron file in the Nano editor.
+
+2. Add the following line at the end of the file:
+
+   */2 * * * * /usr/bin/python3 /home/ubuntu/print_time.py >> /home/ubuntu/cron_debug.log 2>&1
+
+   This schedules the Python script to run every 2 minutes and appends both standard output and error messages to cron_debug.log.
+
+3. Save and exit:
+   - Press Ctrl + X
+   - Press Y to save the changes
+   - Press Enter
+
+
+Stopping a Scheduled Task
+-------------------------
+
+To stop the scheduled task, comment out the cron entry by adding a '#' at the beginning of the line:
+
+# */2 * * * * /usr/bin/python3 /home/ubuntu/print_time.py >> /home/ubuntu/cron_debug.log 2>&1
+
+Save the changes by pressing:
+- Ctrl + X
+- Y
+- Enter
+
+
+Running a Python Script in the Background
+-----------------------------------------
+
+Use the following command to run a Python script in the background:
+
+nohup python3 file_name.py >> log_file.log 2>&1 &
+
+Explanation:
+- nohup     : Keeps the process running even after the terminal is closed.
+- >>        : Appends the output to the specified log file.
+- 2>&1      : Redirects standard error to the same log file.
+- &         : Runs the process in the background.
+
+Step 1: Update Your System
+
+sudo apt update
+
+---
+
+Step 2: Install Python and Virtual Environment
+
+sudo apt install python3 python3-pip
+
+Install virtualenv:
+
+sudo apt install python3-venv
+
+---
+
+Step 3: Create and Activate a Virtual Environment
+
+mkdir airflow_project
+cd airflow_project
+
+Create a virtual environment:
+virtualenv airflow_venv
+source ~/airflow_project/airflow_venv/bin/activate(to use virtual environment we have to enter this cmd everytime)
+
+---
+Step 4: Install Apache Airflow with Constraints
+
+Set Airflow constraints:
+
+AIRFLOW_VERSION=3.3.0
+PYTHON_VERSION="$(python --version | cut -d " " -f 2 | cut -d "." -f 1-2)"
+CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+
+Install Apache Airflow using constraints:
+
+pip install "apache-airflow==${AIRFLOW_VERSION}" --constraint "${CONSTRAINT_URL}"
+---
+
+Step 5: Initialize the Database
+
+Set the Airflow home directory:
+
+export AIRFLOW_HOME=~/airflow
+
+Initialize the database:
+
+airflow db migrate 
+
+---
+
+Step 6: Start Airflow
+
+Start the web server:
+
+airflow api-server --port 8085
+source ~/airflow_project/airflow_venv/bin/activate
+airflow standlone
+
+Accessing Airflow:
+http://localhost:8085
+
+Additional Steps
+
+Username: admin
+/home/kingk/airflow/simple_auth_manager_passwords.json.generated
+{"admin": "55aEB4yATDD4UGve"}
+Password: 55aEB4yATDD4UGve
+
+Run an Existing Python Script (Recommended)
+
+Step 1: Create the DAG directory (if it doesn't exist)
+mkdir -p ~/airflow/dags
+Step 2: Create a DAG file
+nano ~/airflow/dags/run_python_script.py
+Step 3: Paste the following code
+from airflow import DAG
+from airflow.providers.standard.operators.bash import BashOperator
+from datetime import datetime
+
+with DAG(
+    dag_id="run_python_script",
+    start_date=datetime(2026, 1, 1),
+    schedule="*/2 * * * *",   # Every 2 minutes
+    catchup=False,
+) as dag:
+
+    run_script = BashOperator(
+        task_id="run_python_file",
+        bash_command="python3 /home/ubuntu/scripts/print_time.py",
+    )
+
+Save the file.

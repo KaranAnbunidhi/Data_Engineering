@@ -1,0 +1,101 @@
+AZURE DATA FACTORY
+	- is a ETL/ELT Tool
+	
+ARCHITECTURE
+Source(SQL DB, CSV, JSON ETC..)-> ETL/ELT(Consists of CONNECTORS i.e) -> Destination(For ex: Azure Datalake, AWS S3,Azure SQL DB ETC..)
+
+CONNECTORS
+Connectors has DATAFLOW which runs Spark Cluster behind the scene. With GUI, transformations are done without writing codes. Just a drag and drop tool.
+
+RESOURCE GROUP
+Resource Group is a folder to store resources
+
+RESOURCE
+Resource is services that is used in azure cloud(For ex: Azure Data Factory, Azure Data Lake)
+
+LINKED SERVICE
+Connection between Source and Azure Data Factory is called Linked Service
+
+DATASET
+Actual Data which is need to be migrated
+
+COPY ACTIVITY
+To migrate data from one place to another place
+
+COPY DATA PIPELINE
+1. Open ADF Studio and In manage section, Create linked services between data factory and storage account.
+2. Click Author and create a pipeline.
+3. Drag and drop copy activity from Activities section.
+4. Name the Activity and create a dataset for source and sink
+5. Debug the pipeline to run.
+
+COPY DATA USING REST API IN ADF(using github)(In source click on https and paste base url and after that relative url)
+1. Open ADF Studio and In manage section, Create linked services between data factory and storage account. Also create linked services between source and ADF.
+2. Click Author and create a pipeline.
+3. Drag and drop copy activity from Activities section.
+4. Name the Activity and create a dataset for source and sink
+5. Debug the pipeline to run.
+
+GET META DATA ACTIVITY
+The Get Metadata activity in Azure Data Factory (ADF) is a control flow tool used to retrieve metadata (such as file size, last modified date, structure, or existence) about any data source without reading the actual data contents.
+
+GET META DATA ACTIVITY
+1. Create a pipeline.
+2. Drag and drop get meta data activity.
+3. In settings, create a new dataset.
+4. In field list section, select child list(files available in the folder).
+
+IF CONDITION ACTIVITY
+The If Condition activity in Azure Data Factory (ADF) functions like an if/else statement in programming, executing a specific set of activities when an expression evaluates to true and a separate set when it evaluates to false
+
+FOREACH ACTIVITY
+The ForEach activity in Azure Data Factory (ADF) runs a loop over a list of items
+
+
+FOREACH ACTIVITY PIPELINE STEPS
+1. Proceed with GET META DATA ACTIVITY.
+2. Drag and drop FOREACH activity.
+3. Connect the meta data activity with for each activity.
+4. In for each activity, in settings section select sequential and in items field, click on add dynamic content
+5. click on get meta data and add .output at the end of the expression.
+6. Click on activities section in for each activity, drag and drop if condition activity.
+7. Click on activity section in if condition activity and click on add dynamic content.
+8. Select ForEachCSV and add @startswith(item().name,'Fact') in the of the expression.
+9. Click on True section, drag and drop copy data activity.
+10. In copy data activity, create a source and in advanced section create a parameter named 'p_file_name'in parameter section.
+11. In Connection, add the parameter in filename field by clicking on add dynamic content.
+12. In sink section, add value for parameter by clicking on add dynamic content and add @item().name.
+13. In copy data activity, create a sink and in advanced section create a parameter named 'p_file_name'in parameter section.
+14. In Connection, add the parameter in filename field by clicking on add dynamic content.
+15. Click on debug to trigger the run.
+
+
+DATA FLOWS
+Mapping data flows in Azure Data Factory (ADF) are visually designed, code-free data transformation activities. They run on ADF-managed, scaled-out Apache Spark clusters, allowing engineers to build ETL logic graphically while Azure handles code translation, cluster management, and performance optimization.
+
+
+DATA FLOWS
+1. Drag and drop DATAFLOW from activity section and connect to for each activity.
+2. Add source in dataflow activity.
+3. Create a new dataset.
+4. Add select in the pipeline for transformation
+5. Add filterrows tranformation
+6. Add Conditional Split, add visa, mastercard and amex. In expression write the column name and condition.
+7. Add derived column at amex, and use coalesce(payment,'N/A') function to replace null values.
+8. Perform group by operation by add groupby function and select the customer id column
+9. Perform aggregation by add aggregate functon and select the product id and in expression builder type max(product id).
+10. Add a sink to dataflow.
+11. Add trigger to dataflow.
+
+
+SET VARIABLE ACTIVITY
+The Set Variable activity in Azure Data Factory (ADF) assigns a literal value or dynamic expression to an existing pipeline variable
+
+SET VARIABLE ACTIVITY
+1. Create a new pipeline
+2. Create a meta data activity.
+3. In variable, create variable name and data type
+4. Drag and drop set variable activity and connect to get meta data activity
+
+STORAGE EVENT TRIGGER
+A storage event trigger in Azure Data Factory (ADF) runs a pipeline automatically when a file is created or deleted in an Azure storage account
